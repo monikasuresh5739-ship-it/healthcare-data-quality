@@ -1,0 +1,14 @@
+Field,Type,Description,Unit,Classification,ValidationRule
+PatientID,Text,"Record code, format PAT-###",-,Record code,"Required, unique"
+Age,Integer,Patient age,years,Quasi-identifier,0 to 120
+Gender,Category,Recorded gender,-,Quasi-identifier,"Male, Female (values seen in this sample)"
+Diagnosis,Text,Recorded condition,-,Sensitive health,Required
+PrimaryMedication,Text,Main medication,-,Sensitive health,Required
+DosageMg,Decimal,Dose amount; frequency and route unknown,mg (per field name),Sensitive health,0.001 to 5000
+TreatmentDurationDays,Integer,Treatment length; planned or actual not stated,days,Sensitive health,1 to 3650
+Readmitted,Category,Readmission flag; time window not stated,-,Sensitive health,"Yes, No"
+BloodPressure,Text,Original reading,mmHg (assumed),Sensitive health,systolic/diastolic
+CholesterolLevel,Integer,Cholesterol result; test type not stated,not stated,Sensitive health,50 to 600
+SystolicBP,Integer,Derived from BloodPressure,mmHg (assumed),Sensitive health,"60 to 260, above diastolic"
+DiastolicBP,Integer,Derived from BloodPressure,mmHg (assumed),Sensitive health,30 to 160
+ReviewNote,Text,Derived: values needing source confirmation,-,Sensitive health,Blank if none

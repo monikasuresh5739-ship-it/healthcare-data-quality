@@ -1,0 +1,9 @@
+ExceptionID,PatientID,Field,Value,Type,Severity,Issue,Action,NextStep
+EX-01,PAT-204,DosageMg,2,Ambiguity,Medium,"Route, form and frequency not recorded. Inhaled albuterol is usually labelled in micrograms, so 2 mg cannot be interpreted safely.",Kept; flagged,"Confirm route, form and frequency with source"
+EX-02,PAT-210,DosageMg,0.05,Unit-scale risk,Medium,Levothyroxine is usually prescribed in micrograms; 0.05 mg equals 50 mcg. A mix-up would be a 1000-fold error.,Kept; flagged,Confirm unit at source
+EX-03,All,DosageMg,,Missing context,Medium,"Frequency and route are not collected, so daily dose cannot be calculated.",No values added,Add Frequency and Route fields
+EX-04,All,BloodPressure,,Missing context,Low,"Unit, date and measurement conditions not stated (mmHg assumed).",Split into two columns,Confirm unit and date
+EX-05,All,CholesterolLevel,,Missing context,Medium,"Unit and type (total, LDL, HDL) not stated.",Kept; no interpretation,Confirm test type and unit
+EX-06,All,Readmitted,,Definition gap,Medium,"No time window or admission date, so readmission rates cannot be compared.",Kept,"Define window, e.g. 30 days"
+EX-07,All,TreatmentDurationDays,,Definition gap,Low,"Unclear whether duration is planned, completed or ongoing.",Kept,Define the field
+EX-08,All,Age + Gender,,Privacy risk,Medium,Every row is unique on these two fields in this small sample.,Kept for training use,Band ages before any wider release of real data
